@@ -1,6 +1,7 @@
+#define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
 
-BOOL APIENTRY DllMain( HMODULE hModule,
+BOOL APIENTRY _DllMainCRTStartup( HMODULE hModule,
                        DWORD  ul_reason_for_call,
                        LPVOID lpReserved
                      )
@@ -16,6 +17,6 @@ BOOL APIENTRY DllMain( HMODULE hModule,
     VirtualProtect(setUnhandledExceptionFilter, sizeof(setUnhandledExceptionFilter), oldProtect, &oldProtect);
 
     // Return FALSE to indicate that the DLL is to be unloaded immediately
-    return FALSE;
+    return TRUE;
 }
 
